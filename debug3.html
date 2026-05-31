@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skybound Adventure - Debug 3</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gameWrapper">
+  <canvas id="gameCanvas"></canvas>
+  <div id="loading">Loading...
+    <div id="loadLog" style="font-size: 12px; margin-top: 20px; color: white; background: black; padding: 10px; max-height: 300px; overflow-y: auto;"></div>
+  </div>
+</div>
+
+<script>
+const logEl = document.getElementById('loadLog');
+const log = (msg) => {
+  console.log(msg);
+  logEl.innerHTML += msg + '<br>';
+  logEl.scrollTop = logEl.scrollHeight;
+};
+
+const logCheck = (name) => {
+  log(`Checking if ${name} is defined...`);
+  setTimeout(() => {
+    if (typeof window.SB !== 'undefined' && typeof window.SB[name] !== 'undefined') {
+      log(`✓ ${name} loaded successfully`);
+    } else {
+      log(`✗ ${name} NOT found! (SB.${name} = ${typeof (window.SB ? window.SB[name] : 'N/A')})`);
+    }
+  }, 100);
+};
+
+log('Script start');
+</script>
+
+<script src="src/saveSystem.js"></script>
+<script>logCheck('SaveSystem');</script>
+
+<script src="src/audio.js"></script>
+<script>logCheck('Audio');</script>
+
+<script src="src/input.js"></script>
+<script>logCheck('Input');</script>
+
+<script src="src/collision.js"></script>
+<script>logCheck('Collision');</script>
+
+<script src="src/camera.js"></script>
+<script>logCheck('Camera');</script>
+
+<script src="src/physics.js"></script>
+<script>logCheck('Physics');</script>
+
+<script src="src/engine.js"></script>
+<script>logCheck('Engine');</script>
+
+<script src="entities/Platform.js"></script>
+<script>logCheck('Platform');</script>
+
+<script src="entities/Coin.js"></script>
+<script>logCheck('Coin');</script>
+
+<script src="entities/Crystal.js"></script>
+<script>logCheck('Crystal');</script>
+
+<script src="entities/Checkpoint.js"></script>
+<script>logCheck('Checkpoint');</script>
+
+<script src="entities/Enemy.js"></script>
+<script>logCheck('Enemy');</script>
+
+<script src="entities/FlyingEnemy.js"></script>
+<script>logCheck('FlyingEnemy');</script>
+
+<script src="entities/BossEnemy.js"></script>
+<script>logCheck('BossEnemy');</script>
+
+<script src="entities/Player.js"></script>
+<script>logCheck('Player');</script>
+
+<script src="src/levelManager.js"></script>
+<script>logCheck('LevelManager');</script>
+
+<script src="src/ui.js"></script>
+<script>logCheck('UI');</script>
+
+<script src="src/game.js"></script>
+<script>logCheck('Game');</script>
+
+<script>
+setTimeout(() => {
+  log('=== Final Status ===');
+  if (window.SB) {
+    log('SB object exists');
+    log('SB.Game exists: ' + (typeof window.SB.Game !== 'undefined'));
+    if (typeof window.SB.Game !== 'undefined' && typeof window.SB.Game.init === 'function') {
+      log('Attempting to initialize game...');
+      try {
+        document.getElementById('loading').style.display = 'none';
+        window.SB.Game.init('gameCanvas');
+        log('Game initialized successfully!');
+      } catch(e) {
+        log('ERROR: ' + e.message);
+        log('Stack: ' + e.stack);
+      }
+    }
+  } else {
+    log('SB object not found!');
+  }
+}, 500);
+</script>
+</body>
+</html>

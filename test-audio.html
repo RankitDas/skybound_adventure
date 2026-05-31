@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Test Audio Script</title>
+</head>
+<body>
+<h1>Testing audio.js after saveSystem</h1>
+<div id="log"></div>
+
+<script>
+window.onerror = function(msg, url, line, col, err) {
+  const logEl = document.getElementById('log');
+  logEl.innerHTML += `<br>❌ ERROR: ${msg} <br>at ${url}:${line}<br>`;
+  if (err && err.stack) logEl.innerHTML += `Stack: ${err.stack}<br>`;
+  return true;
+};
+</script>
+
+<script src="src/saveSystem.js"></script>
+<script>
+document.getElementById('log').innerHTML += '✓ SaveSystem loaded<br>';
+document.getElementById('log').innerHTML += 'window.SB.SaveSystem type: ' + typeof window.SB?.SaveSystem + '<br><br>';
+</script>
+
+<script src="src/audio.js"></script>
+<script>
+document.getElementById('log').innerHTML += '✓ Audio script tag reached<br>';
+document.getElementById('log').innerHTML += 'window.SB.Audio type: ' + typeof window.SB?.Audio + '<br>';
+if (!window.SB?.Audio) {
+  document.getElementById('log').innerHTML += '<br>❌ Audio did NOT load!<br>';
+  document.getElementById('log').innerHTML += 'Full SB object keys: ' + Object.keys(window.SB).join(', ') + '<br>';
+}
+</script>
+
+</body>
+</html>

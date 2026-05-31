@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Test Audio Only</title>
+</head>
+<body>
+<h1>Test Audio Load</h1>
+<div id="log"></div>
+<script>
+document.getElementById('log').innerHTML = 'Loading saveSystem...';
+</script>
+<script src="src/saveSystem.js"></script>
+<script>
+document.getElementById('log').innerHTML += '<br>SaveSystem: ' + (typeof window.SB?.SaveSystem);
+</script>
+<script src="src/audio.js"></script>
+<script>
+document.getElementById('log').innerHTML += '<br>Audio: ' + (typeof window.SB?.Audio);
+</script>
+</body>
+</html>

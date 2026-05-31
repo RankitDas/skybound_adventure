@@ -1,0 +1,25 @@
+{
+  "name": "skybound-adventure",
+  "version": "1.0.0",
+  "description": "A 2D side-scrolling platformer built with pure HTML5 Canvas and JavaScript",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "python server.py",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "game",
+    "platformer",
+    "canvas",
+    "2d",
+    "javascript",
+    "html5"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}

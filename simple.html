@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skybound Adventure - Simple Test</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gameWrapper">
+  <canvas id="gameCanvas"></canvas>
+  <div id="loading">Loading...</div>
+</div>
+
+<script src="src/saveSystem.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/collision.js"></script>
+<script src="src/camera.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/engine.js"></script>
+<script src="entities/Platform.js"></script>
+<script src="entities/Coin.js"></script>
+<script src="entities/Crystal.js"></script>
+<script src="entities/Checkpoint.js"></script>
+<script src="entities/Enemy.js"></script>
+<script src="entities/FlyingEnemy.js"></script>
+<script src="entities/BossEnemy.js"></script>
+<script src="entities/Player.js"></script>
+<script src="src/levelManager.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/game.js"></script>
+
+<script>
+window.onload = function() {
+  console.log('onload fired');
+  console.log('window.SB:', typeof window.SB);
+  if (window.SB && window.SB.Game) {
+    document.getElementById('loading').style.display = 'none';
+    window.SB.Game.init('gameCanvas');
+    console.log('Game initialized');
+  } else {
+    console.error('Game not found. SB:', typeof window.SB, 'Game:', typeof window.SB?.Game);
+  }
+};
+</script>
+</body>
+</html>

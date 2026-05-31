@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skybound Adventure - Debug</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gameWrapper">
+  <canvas id="gameCanvas"></canvas>
+  <div id="loading">Loading...
+    <div id="loadLog" style="font-size: 12px; margin-top: 20px;"></div>
+  </div>
+</div>
+
+<script>
+const log = (msg) => {
+  console.log(msg);
+  document.getElementById('loadLog').innerHTML += msg + '<br>';
+};
+
+log('Script start');
+</script>
+
+<script src="src/saveSystem.js">
+</script>
+<script>log('Loaded saveSystem');</script>
+
+<script src="src/audio.js"></script>
+<script>log('Loaded audio');</script>
+
+<script src="src/input.js"></script>
+<script>log('Loaded input');</script>
+
+<script src="src/collision.js"></script>
+<script>log('Loaded collision');</script>
+
+<script src="src/camera.js"></script>
+<script>log('Loaded camera');</script>
+
+<script src="src/physics.js"></script>
+<script>log('Loaded physics');</script>
+
+<script src="src/engine.js"></script>
+<script>log('Loaded engine');</script>
+
+<script src="entities/Platform.js"></script>
+<script>log('Loaded Platform');</script>
+
+<script src="entities/Coin.js"></script>
+<script>log('Loaded Coin');</script>
+
+<script src="entities/Crystal.js"></script>
+<script>log('Loaded Crystal');</script>
+
+<script src="entities/Checkpoint.js"></script>
+<script>log('Loaded Checkpoint');</script>
+
+<script src="entities/Enemy.js"></script>
+<script>log('Loaded Enemy');</script>
+
+<script src="entities/FlyingEnemy.js"></script>
+<script>log('Loaded FlyingEnemy');</script>
+
+<script src="entities/BossEnemy.js"></script>
+<script>log('Loaded BossEnemy');</script>
+
+<script src="entities/Player.js"></script>
+<script>log('Loaded Player');</script>
+
+<script src="src/levelManager.js"></script>
+<script>log('Loaded levelManager');</script>
+
+<script src="src/ui.js"></script>
+<script>log('Loaded ui');</script>
+
+<script src="src/game.js"></script>
+<script>log('Loaded game');</script>
+
+<script>
+log('All scripts loaded! Initializing...');
+document.getElementById('loading').style.display = 'none';
+try {
+  log('Calling SB.Game.init()');
+  SB.Game.init('gameCanvas');
+  log('Init complete!');
+} catch(e) {
+  log('ERROR in init: ' + e.message + ' - ' + e.stack);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Load Test</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #debug { position: absolute; top: 0; left: 0; background: black; color: lime; padding: 10px; max-width: 500px; max-height: 400px; overflow-y: auto; font-family: monospace; font-size: 12px; z-index: 9999; }
+</style>
+</head>
+<body>
+<div id="gameWrapper">
+  <canvas id="gameCanvas"></canvas>
+</div>
+<div id="debug"></div>
+
+<script>
+const dbg = document.getElementById('debug');
+const log = (msg) => {
+  console.log(msg);
+  dbg.innerHTML += msg + '<br>';
+  dbg.scrollTop = dbg.scrollHeight;
+};
+
+log('=== LOADING GAME ===');
+log('Initial SB: ' + (typeof window.SB));
+
+window.addEventListener('error', (e) => {
+  log('ERROR EVENT: ' + e.message);
+});
+</script>
+
+<script src="src/saveSystem.js"></script>
+<script>log('1. SaveSystem: ' + (typeof window.SB?.SaveSystem));</script>
+
+<script src="src/audio.js"></script>
+<script>log('2. Audio: ' + (typeof window.SB?.Audio));</script>
+
+<script src="src/input.js"></script>
+<script>log('3. Input: ' + (typeof window.SB?.Input));</script>
+
+<script src="src/collision.js"></script>
+<script>log('4. Collision: ' + (typeof window.SB?.Collision));</script>
+
+<script src="src/camera.js"></script>
+<script>log('5. Camera: ' + (typeof window.SB?.Camera));</script>
+
+<script src="src/physics.js"></script>
+<script>log('6. Physics: ' + (typeof window.SB?.Physics));</script>
+
+<script src="src/engine.js"></script>
+<script>log('7. Engine: ' + (typeof window.SB?.Engine));</script>
+
+<script src="entities/Platform.js"></script>
+<script>log('8. Platform: ' + (typeof window.SB?.Platform));</script>
+
+<script src="entities/Coin.js"></script>
+<script>log('9. Coin: ' + (typeof window.SB?.Coin));</script>
+
+<script src="entities/Crystal.js"></script>
+<script>log('10. Crystal: ' + (typeof window.SB?.Crystal));</script>
+
+<script src="entities/Checkpoint.js"></script>
+<script>log('11. Checkpoint: ' + (typeof window.SB?.Checkpoint));</script>
+
+<script src="entities/Enemy.js"></script>
+<script>log('12. Enemy: ' + (typeof window.SB?.Enemy));</script>
+
+<script src="entities/FlyingEnemy.js"></script>
+<script>log('13. FlyingEnemy: ' + (typeof window.SB?.FlyingEnemy));</script>
+
+<script src="entities/BossEnemy.js"></script>
+<script>log('14. BossEnemy: ' + (typeof window.SB?.BossEnemy));</script>
+
+<script src="entities/Player.js"></script>
+<script>log('15. Player: ' + (typeof window.SB?.Player));</script>
+
+<script src="src/levelManager.js"></script>
+<script>log('16. LevelManager: ' + (typeof window.SB?.LevelManager));</script>
+
+<script src="src/ui.js"></script>
+<script>log('17. UI: ' + (typeof window.SB?.UI));</script>
+
+<script src="src/game.js"></script>
+<script>log('18. Game: ' + (typeof window.SB?.Game));</script>
+
+<script>
+log('=== INIT ===');
+try {
+  window.SB.Game.init('gameCanvas');
+  log('✓ Game initialized!');
+} catch(e) {
+  log('✗ Init error: ' + e.message);
+}
+</script>
+</body>
+</html>

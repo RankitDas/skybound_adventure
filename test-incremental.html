@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Test 2</title>
+</head>
+<body>
+<h1>Script Loading Test</h1>
+<div id="log"></div>
+
+<script src="src/saveSystem.js"></script>
+<script>document.getElementById('log').innerHTML += 'SaveSystem loaded<br>'; if (window.SB?.SaveSystem) document.getElementById('log').innerHTML += '✓ SaveSystem OK<br>'; else document.getElementById('log').innerHTML += '✗ SaveSystem FAILED<br>';</script>
+
+<script src="src/audio.js"></script>
+<script>document.getElementById('log').innerHTML += 'Audio loaded<br>'; if (window.SB?.Audio) document.getElementById('log').innerHTML += '✓ Audio OK<br>'; else document.getElementById('log').innerHTML += '✗ Audio FAILED<br>';</script>
+
+<script src="src/input.js"></script>
+<script>document.getElementById('log').innerHTML += 'Input loaded<br>'; if (window.SB?.Input) document.getElementById('log').innerHTML += '✓ Input OK<br>'; else document.getElementById('log').innerHTML += '✗ Input FAILED<br>';</script>
+
+</body>
+</html>

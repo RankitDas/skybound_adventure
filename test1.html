@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Test 1</title>
+</head>
+<body>
+<h1>Test SaveSystem Load</h1>
+<div id="log"></div>
+<script>
+document.getElementById('log').innerHTML = 'About to load saveSystem...';
+</script>
+<script src="src/saveSystem.js"></script>
+<script>
+document.getElementById('log').innerHTML = 'SaveSystem loaded! SB.SaveSystem = ' + (typeof window.SB?.SaveSystem);
+</script>
+</body>
+</html>

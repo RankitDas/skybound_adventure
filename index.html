@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skybound Adventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gameWrapper">
+  <canvas id="gameCanvas"></canvas>
+  <div id="loading">Loading...</div>
+</div>
+<script src="src/saveSystem.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/collision.js"></script>
+<script src="src/camera.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/engine.js"></script>
+<script src="entities/Platform.js"></script>
+<script src="entities/Coin.js"></script>
+<script src="entities/Crystal.js"></script>
+<script src="entities/Checkpoint.js"></script>
+<script src="entities/Enemy.js"></script>
+<script src="entities/FlyingEnemy.js"></script>
+<script src="entities/BossEnemy.js"></script>
+<script src="entities/Player.js"></script>
+<script src="src/levelManager.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/game.js"></script>
+<script>
+// Initialize immediately without waiting for DOMContentLoaded
+// as some scripts may interfere with the event
+(function() {
+  const loadEl = document.getElementById('loading');
+  if (loadEl) loadEl.style.display = 'none';
+  
+  // Use setTimeout to ensure all scripts are parsed
+  setTimeout(() => {
+    try {
+      if (window.SB && window.SB.Game && typeof window.SB.Game.init === 'function') {
+        window.SB.Game.init('gameCanvas');
+      } else {
+        console.error('Game not properly initialized. SB.Game:', window.SB?.Game);
+      }
+    } catch(e) {
+      console.error('Failed to initialize game:', e);
+    }
+  }, 100);
+})();
+</script>
+</body>
+</html>

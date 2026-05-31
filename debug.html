@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Debug Test</title>
+</head>
+<body>
+<h1>Server is Working!</h1>
+<p>If you see this, the server is responsive.</p>
+<button onclick="testGame()">Test Game Load</button>
+<div id="output"></div>
+<script>
+function testGame() {
+  const output = document.getElementById('output');
+  try {
+    // Test if SB namespace would be available
+    if (typeof SB === 'undefined') {
+      output.innerHTML += '<p>SB is not defined yet</p>';
+    } else {
+      output.innerHTML += '<p>SB is defined!</p>';
+      output.innerHTML += '<p>SB.Game: ' + (SB.Game ? 'defined' : 'undefined') + '</p>';
+    }
+  } catch(e) {
+    output.innerHTML += '<p>Error: ' + e.message + '</p>';
+  }
+}
+</script>
+</body>
+</html>

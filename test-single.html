@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Test Single Script</title>
+</head>
+<body>
+<h1>Testing saveSystem.js</h1>
+<div id="log"></div>
+
+<script>
+window.onerror = function(msg, url, line, col, err) {
+  document.getElementById('log').innerHTML += `ERROR: ${msg} at ${url}:${line}<br>`;
+  if (err) document.getElementById('log').innerHTML += `Stack: ${err.stack}<br>`;
+  return true;
+};
+
+document.addEventListener('error', function(e) {
+  if (e.target === window) {
+    document.getElementById('log').innerHTML += `Global error event<br>`;
+  } else if (e.target.tagName === 'SCRIPT') {
+    document.getElementById('log').innerHTML += `Script error loading: ${e.target.src}<br>`;
+  }
+}, true);
+</script>
+
+<script src="src/saveSystem.js" onerror="document.getElementById('log').innerHTML += 'Script onerror fired for saveSystem.js<br>';"></script>
+
+<script>
+document.getElementById('log').innerHTML += 'After saveSystem script tag<br>';
+document.getElementById('log').innerHTML += 'typeof window.SB: ' + typeof window.SB + '<br>';
+if (window.SB) {
+  document.getElementById('log').innerHTML += 'SB keys: ' + Object.keys(window.SB).join(', ') + '<br>';
+  document.getElementById('log').innerHTML += 'typeof window.SB.SaveSystem: ' + typeof window.SB.SaveSystem + '<br>';
+}
+</script>
+
+</body>
+</html>

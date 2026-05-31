@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Error Test</title>
+</head>
+<body>
+<div id="log"></div>
+<script>
+const log = msg => {
+  const el = document.getElementById('log');
+  el.innerHTML += msg + '<br>';
+  console.log(msg);
+};
+
+log('Starting tests...');
+log('Window.SB before: ' + (typeof window.SB));
+
+window.addEventListener('error', (e) => {
+  log('ERROR: ' + e.message + ' at ' + e.filename + ':' + e.lineno);
+});
+
+window.addEventListener('load', () => {
+  log('Page loaded');
+  log('SB object: ' + (typeof window.SB));
+  if (window.SB) {
+    log('SB keys: ' + Object.keys(window.SB).join(', '));
+  }
+});
+</script>
+
+<script src="src/saveSystem.js"></script>
+<script>
+log('After saveSystem - SB.SaveSystem: ' + (typeof window.SB?.SaveSystem));
+</script>
+
+<script src="src/audio.js"></script>
+<script>
+log('After audio - SB.Audio: ' + (typeof window.SB?.Audio));
+log('All SB keys: ' + (window.SB ? Object.keys(window.SB).join(', ') : 'SB undefined'));
+</script>
+</body>
+</html>
